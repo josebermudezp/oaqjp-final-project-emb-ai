@@ -1,4 +1,6 @@
 
+"""Flask web application for emotion detection."""
+
 from flask import Flask, render_template, request
 from EmotionDetection import emotion_detector
 
@@ -7,6 +9,7 @@ app = Flask(__name__)
 
 @app.route("/emotionDetector")
 def emotion_detection():
+    """Analyze the input text and return the detected emotions."""
     text_to_analyze = request.args.get("textToAnalyze", "")
 
     if not text_to_analyze.strip():
@@ -35,6 +38,7 @@ def emotion_detection():
 
 @app.route("/")
 def render_index_page():
+    """Render the main page of the application."""
     return render_template("index.html")
 
 
